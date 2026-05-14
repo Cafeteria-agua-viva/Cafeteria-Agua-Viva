@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafetería · Agua Viva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --surface: #0f0f0f;
+    --surface2: #141414;
+    --border: #1c1c1c;
+    --cyan: #3dd6cc;
+    --cyan2: #1a9e97;
+    --cyan3: #0d5f5b;
+    --dim: #555;
+    --mid: #888;
+    --cream: #f0ede6;
+    --warm: #c97c3a;
+    --gold: #d4a843;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--cyan3); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 480px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--cyan2);
+    overflow: hidden;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .ticker-inner {
+    display: inline-flex;
+    animation: ticker 22s linear infinite;
+    padding: 9px 0;
+  }
+  .ticker-inner span {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--black);
+    letter-spacing: .08em;
+    padding: 0 28px;
+    text-transform: uppercase;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 60px 0 48px;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: .28em;
+    color: var(--cyan2);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp .6s ease forwards .1s;
+  }
+  .hero-wordmark {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(52px, 14vw, 72px);
+    line-height: 1;
+    color: var(--cream);
+    margin-bottom: 6px;
+    opacity: 0;
+    animation: fadeUp .7s ease forwards .2s;
+  }
+  .hero-wordmark em {
+    font-style: italic;
+    color: var(--cyan);
+  }
+  .hero-sub {
+    font-size: 11px;
+    letter-spacing: .35em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp .7s ease forwards .3s;
+  }
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: .5px solid var(--cyan3);
+    background: rgba(13,95,91,.15);
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 100px;
+    opacity: 0;
+    animation: fadeUp .7s ease forwards .4s;
+  }
+  .hero-pill svg { width: 14px; height: 14px; }
+  .hero-line {
+    width: 1px;
+    height: 48px;
+    background: var(--cyan3);
+    margin: 28px auto 0;
+    opacity: 0;
+    animation: fadeUp .7s ease forwards .5s;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV CARDS ── */
+  .nav-section { padding: 0 0 12px; }
+  .nav-label {
+    font-size: 9px;
+    letter-spacing: .22em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-left: 2px;
+  }
+
+  .card-large {
+    background: var(--surface);
+    border: .5px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color .2s, transform .15s;
+    text-decoration: none;
+    display: block;
+  }
+  .card-large:hover { border-color: var(--cyan3); transform: translateY(-2px); }
+  .cl-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .cl-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--cyan);
+    letter-spacing: -.02em;
+  }
+  .cl-arrow { color: var(--dim); font-size: 20px; align-self: flex-start; margin-top: 8px; }
+  .cl-title {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 6px;
+    letter-spacing: -.01em;
+  }
+  .cl-desc { font-size: 13px; color: var(--mid); line-height: 1.6; }
+  .cl-tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-top: 14px;
+  }
+
+  .cards-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .card-sm {
+    background: var(--surface);
+    border: .5px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    transition: border-color .2s, transform .15s;
+    text-decoration: none;
+    display: block;
+  }
+  .card-sm:hover { border-color: var(--cyan3); transform: translateY(-2px); }
+  .csm-icon { font-size: 22px; color: var(--warm); margin-bottom: 10px; }
+  .csm-icon.c { color: var(--cyan); }
+  .csm-title { font-size: 14px; font-weight: 400; color: var(--cream); margin-bottom: 4px; }
+  .csm-desc { font-size: 11px; color: var(--mid); line-height: 1.5; }
+
+  .card-month {
+    background: #0e0a00;
+    border: .5px solid #3a2200;
+    border-radius: 16px;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+    cursor: pointer;
+    transition: border-color .2s;
+    text-decoration: none;
+  }
+  .card-month:hover { border-color: #6b4000; }
+  .cm-flag { font-size: 38px; flex-shrink: 0; }
+  .cm-label { font-size: 9px; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
+  .cm-title { font-size: 15px; font-weight: 400; color: var(--cream); }
+  .cm-sub { font-size: 11px; color: #6b4a1a; margin-top: 2px; }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 64px 0;
+    border-top: .5px solid var(--border);
+  }
+  .sec-eyebrow {
+    font-size: 9px;
+    letter-spacing: .25em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .sec-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 9vw, 44px);
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 20px;
+    letter-spacing: -.02em;
+  }
+  .sec-title em { font-style: italic; color: var(--cyan); }
+  .sec-body { font-size: 14px; color: var(--mid); line-height: 1.75; max-width: 380px; }
+
+  /* ── MISSION ── */
+  #mision { scroll-margin-top: 40px; }
+  .mission-statement {
+    margin: 32px 0;
+    padding: 24px 28px;
+    border-left: 2px solid var(--cyan3);
+    background: var(--surface);
+    border-radius: 0 12px 12px 0;
+  }
+  .ms-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .ms-attr { font-size: 11px; color: var(--dim); letter-spacing: .08em; }
+
+  .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 28px 0; }
+  .stat-box {
+    background: var(--surface);
+    border: .5px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--cyan);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 10px; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; }
+
+  .impact-block {
+    background: #081514;
+    border: .5px solid var(--cyan3);
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 28px;
+  }
+  .ib-month { font-size: 9px; letter-spacing: .22em; color: var(--cyan2); text-transform: uppercase; margin-bottom: 16px; }
+  .ib-row { display: flex; gap: 14px; align-items: flex-start; }
+  .ib-flag { font-size: 40px; flex-shrink: 0; }
+  .ib-text { font-size: 14px; color: #aaa; line-height: 1.7; }
+  .ib-text strong { color: var(--cyan); font-weight: 400; }
+  .ib-bar-wrap { margin-top: 18px; background: #050e0d; border-radius: 2px; height: 3px; overflow: hidden; }
+  .ib-bar { height: 3px; background: var(--cyan2); border-radius: 2px; width: 0%; transition: width 1.2s ease; }
+  .ib-row2 { display: flex; justify-content: space-between; margin-top: 8px; }
+  .ib-r2l { font-size: 10px; color: #333; }
+  .ib-r2r { font-size: 10px; color: var(--cyan); }
+
+  .ways-list { margin-top: 32px; }
+  .way-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: .5px solid #111;
+  }
+  .way-item:last-child { border-bottom: none; }
+  .way-dot {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: .5px solid #222;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .wd-c { color: var(--cyan); }
+  .wd-w { color: var(--warm); }
+  .way-name { font-size: 14px; font-weight: 400; color: var(--cream); margin-bottom: 3px; }
+  .way-desc { font-size: 12px; color: var(--mid); line-height: 1.5; }
+
+  /* ── CARTA ── */
+  #carta { scroll-margin-top: 40px; }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin: 28px 0 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 8px 18px;
+    background: var(--surface);
+    border: .5px solid var(--border);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--mid);
+    cursor: pointer;
+    transition: all .15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab.active { background: var(--cyan2); border-color: var(--cyan2); color: var(--black); font-weight: 500; }
+  .menu-list { display: none; }
+  .menu-list.active { display: block; }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: .5px solid #111;
+    gap: 12px;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .mi-name { font-size: 15px; font-weight: 400; color: var(--cream); margin-bottom: 3px; }
+  .mi-desc { font-size: 12px; color: var(--mid); }
+  .mi-badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 100px;
+    margin-top: 6px;
+  }
+  .badge-new { background: rgba(13,95,91,.3); border: .5px solid var(--cyan3); color: var(--cyan); }
+  .badge-special { background: rgba(57,34,0,.4); border: .5px solid #6b4000; color: var(--gold); }
+  .mi-price { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--cyan); white-space: nowrap; flex-shrink: 0; }
+
+  .carta-note {
+    margin-top: 24px;
+    background: #0e0a00;
+    border: .5px solid #3a2200;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .cn-flag { font-size: 28px; }
+  .cn-text { font-size: 13px; color: #c49a50; line-height: 1.5; }
+  .cn-text strong { color: var(--gold); font-weight: 400; }
+
+  /* ── SER PARTE ── */
+  #seraparte { scroll-margin-top: 40px; }
+  .ways-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 28px 0; }
+  .wg-card {
+    background: var(--surface);
+    border: .5px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    transition: border-color .2s;
+  }
+  .wg-card:hover { border-color: var(--cyan3); }
+  .wg-icon { font-size: 22px; margin-bottom: 10px; }
+  .wg-i-c { color: var(--cyan); }
+  .wg-i-w { color: var(--warm); }
+  .wg-title { font-size: 14px; font-weight: 400; color: var(--cream); margin-bottom: 4px; }
+  .wg-desc { font-size: 11px; color: var(--mid); line-height: 1.5; }
+
+  .form-card {
+    background: var(--surface);
+    border: .5px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+  }
+  .form-title { font-size: 16px; font-weight: 400; color: var(--cream); margin-bottom: 6px; }
+  .form-sub { font-size: 12px; color: var(--mid); margin-bottom: 20px; line-height: 1.5; }
+  .form-row { margin-bottom: 12px; }
+  .form-label { font-size: 10px; letter-spacing: .12em; color: var(--dim); text-transform: uppercase; margin-bottom: 6px; display: block; }
+  .form-input {
+    width: 100%;
+    background: #0a0a0a;
+    border: .5px solid #222;
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--cream);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    outline: none;
+    transition: border-color .15s;
+    -webkit-appearance: none;
+  }
+  .form-input::placeholder { color: #333; }
+  .form-input:focus { border-color: var(--cyan3); }
+  select.form-input { color: var(--cream); cursor: pointer; }
+  select.form-input option { background: #111; }
+  textarea.form-input { resize: none; height: 88px; }
+  .form-btn {
+    width: 100%;
+    background: var(--cyan2);
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    color: var(--black);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: .05em;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background .15s, transform .1s;
+  }
+  .form-btn:hover { background: var(--cyan); }
+  .form-btn:active { transform: scale(.98); }
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 20px 0 8px;
+  }
+  .fs-icon { font-size: 36px; margin-bottom: 12px; }
+  .fs-title { font-size: 16px; color: var(--cream); margin-bottom: 6px; }
+  .fs-sub { font-size: 13px; color: var(--mid); }
+
+  /* ── ESPECIAL DEL MES ── */
+  #especial { scroll-margin-top: 40px; }
+  .esp-hero { text-align: center; margin-bottom: 32px; }
+  .esp-flag { font-size: 72px; margin-bottom: 12px; display: block; }
+  .esp-country {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .esp-sub { font-size: 12px; color: var(--mid); letter-spacing: .1em; }
+  .esp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .eg-card {
+    background: var(--surface);
+    border: .5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .eg-label { font-size: 9px; letter-spacing: .18em; color: var(--dim); text-transform: uppercase; margin-bottom: 6px; }
+  .eg-val { font-size: 15px; font-weight: 400; color: var(--cream); }
+  .eg-sub { font-size: 11px; color: var(--mid); margin-top: 3px; line-height: 1.4; }
+  .esp-story {
+    background: #081514;
+    border: .5px solid var(--cyan3);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  .ess-label { font-size: 9px; letter-spacing: .2em; color: var(--cyan2); text-transform: uppercase; margin-bottom: 10px; }
+  .ess-text {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: #ccc;
+    line-height: 1.65;
+  }
+  .past-row { margin-top: 24px; }
+  .past-label { font-size: 9px; letter-spacing: .18em; color: var(--dim); text-transform: uppercase; margin-bottom: 12px; }
+  .past-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .past-pill {
+    font-size: 12px;
+    background: var(--surface);
+    border: .5px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    color: var(--dim);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: .5px solid var(--border);
+    padding: 40px 0 48px;
+    text-align: center;
+  }
+  .footer-wordmark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .footer-wordmark em { font-style: italic; color: var(--cyan); }
+  .footer-sub { font-size: 10px; letter-spacing: .25em; color: var(--dim); text-transform: uppercase; margin-bottom: 20px; }
+  .footer-logos { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+  .footer-logo-tag {
+    font-size: 9px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    border: .5px solid #222;
+    padding: 5px 12px;
+    border-radius: 100px;
+    color: var(--dim);
+  }
+  .footer-note { font-size: 11px; color: #2a2a2a; }
+
+  /* ── FLOATING BACK-TO-TOP ── */
+  .fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    background: var(--surface);
+    border: .5px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 200;
+    text-decoration: none;
+    color: var(--cyan);
+    font-size: 18px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .3s, transform .3s, border-color .15s;
+  }
+  .fab.visible { opacity: 1; transform: translateY(0); }
+  .fab:hover { border-color: var(--cyan3); }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 400px) {
+    .stats-row, .ways-grid, .esp-grid { grid-template-columns: 1fr; }
+    .cards-two { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-inner" id="ticker"></div>
+</div>
+
+<!-- HERO -->
+<div class="container">
+  <div class="hero">
+    <div class="hero-eyebrow">Iglesia Agua Viva · Hogar Familia</div>
+    <div class="hero-wordmark">Café<em>tería</em></div>
+    <div class="hero-sub">Life for you</div>
+    <div class="hero-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8zM6 2v3M10 2v3M14 2v3"/>
+      </svg>
+      Más que un café
+    </div>
+    <div class="hero-line"></div>
+  </div>
+
+  <!-- NAV CARDS -->
+  <div class="nav-section">
+    <div class="nav-label">Explora</div>
+
+    <a class="card-large reveal" href="#mision">
+      <div class="cl-top">
+        <div class="cl-num">01</div>
+        <div class="cl-arrow">→</div>
+      </div>
+      <div class="cl-title">Nuestra misión</div>
+      <div class="cl-desc">Por qué este espacio existe y a dónde va cada euro que se genera aquí.</div>
+      <span class="cl-tag" style="background:rgba(13,95,91,.2);border:.5px solid var(--cyan3);color:var(--cyan)">100% con propósito</span>
+    </a>
+
+    <div class="cards-two">
+      <a class="card-sm reveal" href="#carta">
+        <div class="csm-icon c">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="csm-title">Carta digital</div>
+        <div class="csm-desc">Bebidas, snacks y el especial de hoy.</div>
+      </a>
+      <a class="card-sm reveal" href="#seraparte">
+        <div class="csm-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="csm-title">Sé parte</div>
+        <div class="csm-desc">Colabora, dona tu tiempo o trae algo.</div>
+      </a>
+    </div>
+
+    <a class="card-month reveal" href="#especial">
+      <div class="cm-flag">🇲🇩</div>
+      <div>
+        <div class="cm-label">Especial del mes</div>
+        <div class="cm-title">Moldova — Mayo 2025</div>
+        <div class="cm-sub">Gastronomía, misión y cultura</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ══ SECTION 01: MISIÓN ══ -->
+<section id="mision">
+  <div class="container">
+    <div class="sec-eyebrow reveal">01 — Nuestra misión</div>
+    <div class="sec-title reveal">No vendemos<br>café. Financiamos <em>vidas</em>.</div>
+    <div class="sec-body reveal">Este espacio no es un negocio. No hay accionistas ni beneficio personal. Cada consumición mueve algo real hacia personas y familias que sirven en los lugares más difíciles del mundo.</div>
+
+    <div class="mission-statement reveal">
+      <div class="ms-quote">"Cada euro que entra aquí tiene un destino. No es ganancia — es comunidad en acción."</div>
+      <div class="ms-attr">— Cafetería Agua Viva, Iglesia Hogar Familia</div>
+    </div>
+
+    <div class="stats-row reveal">
+      <div class="stat-box">
+        <div class="stat-num" data-target="52" data-suffix="">0</div>
+        <div class="stat-label">Domingos activos</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" data-target="100" data-suffix="%">0%</div>
+        <div class="stat-label">Ganancias donadas</div>
+      </div>
+    </div>
+
+    <div class="impact-block reveal">
+      <div class="ib-month">Destino de los fondos — Mayo 2025</div>
+      <div class="ib-row">
+        <div class="ib-flag">🇲🇩</div>
+        <div class="ib-text">Todo lo recaudado este mes va a una <strong>familia misionera en Moldova</strong>. Ellos sirven en zonas de alta necesidad con lo que generamos juntos aquí cada domingo.</div>
+      </div>
+      <div class="ib-bar-wrap"><div class="ib-bar" id="ib-bar"></div></div>
+      <div class="ib-row2">
+        <span class="ib-r2l">Objetivo del mes</span>
+        <span class="ib-r2r" id="ib-pct">0% alcanzado</span>
+      </div>
+    </div>
+
+    <div class="ways-list reveal">
+      <div class="way-item">
+        <div class="way-dot">
+          <svg class="wd-c" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg>
+        </div>
+        <div>
+          <div class="way-name">Consumes con propósito</div>
+          <div class="way-desc">Cada café o producto que pides tiene un destino concreto, no un bolsillo.</div>
+        </div>
+      </div>
+      <div class="way-item">
+        <div class="way-dot">
+          <svg class="wd-w" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div>
+          <div class="way-name">Traes algo para vender</div>
+          <div class="way-desc">Tus preparaciones tienen cabida. Recuperas lo que invertiste, el resto va a la causa.</div>
+        </div>
+      </div>
+      <div class="way-item">
+        <div class="way-dot">
+          <svg class="wd-w" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div>
+          <div class="way-name">Donas tu tiempo</div>
+          <div class="way-desc">Sirviendo un domingo puntual o ayudando a preparar el espacio con el equipo.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 02: CARTA ══ -->
+<section id="carta">
+  <div class="container">
+    <div class="sec-eyebrow reveal">02 — Carta digital</div>
+    <div class="sec-title reveal">Siempre <em>fresca</em>,<br>nunca impresa.</div>
+    <div class="sec-body reveal">La actualizamos en tiempo real. Sin papel, sin residuos, sin quedarte con precios desactualizados.</div>
+
+    <div class="tabs reveal" role="tablist">
+      <button class="tab active" onclick="switchTab('bebidas', this)" role="tab">Bebidas</button>
+      <button class="tab" onclick="switchTab('snacks', this)" role="tab">Snacks</button>
+      <button class="tab" onclick="switchTab('especiales', this)" role="tab">Especiales</button>
+    </div>
+
+    <div class="menu-list active" id="tab-bebidas">
+      <div class="menu-item">
+        <div>
+          <div class="mi-name">Café espresso</div>
+          <div class="mi-desc">Origen único, tueste artesanal</div>
+        </div>
+        <div class="mi-price">1,50€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="mi-name">Café con leche</div>
+          <div class="mi-desc">Mezcla suave y equilibrada</div>
+        </div>
+        <div class="mi-price">1,80€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="mi-name">Té e infusión</div>
+          <div class="mi-desc">Variedad de temporada</div>
+          <span class="mi-badge badge-new">Nuevo</span>
+        </div>
+        <div class="mi-price">1,20€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="mi-name">Chocolate caliente</div>
+          <div class="mi-desc">Con cacao real, sin azúcar añadido</div>
+        </div>
+        <div class="mi-price">2,00€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="mi-name">Zumo natural</div>
+          <div class="mi-desc">Naranja de temporada</div>
+        </div>
+        <div class="mi-price">1,50€</div>
+      </div>
+    </div>
+
+    <div class="menu-list" id="tab-snacks">
+      <div class="menu-item">
+        <div>
+          <div class="mi-name">Bizcocho casero</div>
+          <div class="mi-desc">Donado por la comunidad</div>
+          <span class="mi-badge badge-special">Donado</span>
+        </div>
+        <div class="mi-price">1,00€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="mi-name">Galletas artesanas</div>
+          <div class="mi-desc">Sin gluten disponibles</div>
+        </div>
+        <div class="mi-price">0,80€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="mi-name">Tostada con aceite</div>
+          <div class="mi-desc">Pan de masa madre</div>
+        </div>
+        <div class="mi-price">1,20€</div>
+      </div>
+    </div>
+
+    <div class="menu-list" id="tab-especiales">
+      <div class="menu-item">
+        <div>
+          <div class="mi-name">Cozonac moldavo</div>
+          <div class="mi-desc">Brioche tradicional con nueces y cacao</div>
+          <span class="mi-badge badge-special">Especial mayo</span>
+        </div>
+        <div class="mi-price">1,50€</div>
+      </div>
+      <div class="menu-item">
+        <div>
+          <div class="mi-name">Mămăligă con queso</div>
+          <div class="mi-desc">Polenta tradicional — solo domingos</div>
+          <span class="mi-badge badge-special">Solo domingos</span>
+        </div>
+        <div class="mi-price">2,50€</div>
+      </div>
+    </div>
+
+    <div class="carta-note reveal">
+      <div class="cn-flag">🇲🇩</div>
+      <div class="cn-text"><strong>Este mes: Moldova</strong> — Cozonac moldavo disponible los domingos. Receta tradicional compartida por la comunidad moldava de la iglesia.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 03: SER PARTE ══ -->
+<section id="seraparte">
+  <div class="container">
+    <div class="sec-eyebrow reveal">03 — Sé parte</div>
+    <div class="sec-title reveal">Tu aporte<br><em>vale mucho</em>.</div>
+    <div class="sec-body reveal">No tienes que servir todos los domingos. Hay muchas formas de ser parte de esto — grande o pequeña, todas cuentan.</div>
+
+    <div class="ways-grid reveal">
+      <div class="wg-card">
+        <div class="wg-icon wg-i-c">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="wg-title">Tu tiempo</div>
+        <div class="wg-desc">Ayuda un domingo puntual preparando o sirviendo</div>
+      </div>
+      <div class="wg-card">
+        <div class="wg-icon wg-i-w">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <div class="wg-title">Un producto</div>
+        <div class="wg-desc">Trae algo hecho para vender y recuperas lo invertido</div>
+      </div>
+      <div class="wg-card">
+        <div class="wg-icon wg-i-w">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </div>
+        <div class="wg-title">Un donativo</div>
+        <div class="wg-desc">Contribuye directamente a la causa del mes</div>
+      </div>
+      <div class="wg-card">
+        <div class="wg-icon wg-i-c">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+        </div>
+        <div class="wg-title">Tu receta</div>
+        <div class="wg-desc">Comparte algo de tu país o cultura con todos</div>
+      </div>
+    </div>
+
+    <div class="form-card reveal">
+      <div class="form-title">Quiero colaborar</div>
+      <div class="form-sub">Déjanos tus datos y nos ponemos en contacto contigo antes del próximo domingo.</div>
+      <div id="form-fields">
+        <div class="form-row">
+          <label class="form-label" for="f-nombre">Tu nombre</label>
+          <input class="form-input" id="f-nombre" type="text" placeholder="María García">
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="f-como">¿Cómo quieres participar?</label>
+          <select class="form-input" id="f-como">
+            <option value="" disabled selected>Elige una opción</option>
+            <option>Ayudar un domingo</option>
+            <option>Traer un producto para vender</option>
+            <option>Hacer un donativo</option>
+            <option>Compartir una receta de mi país</option>
+            <option>Otra forma</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="f-contacto">WhatsApp o correo</label>
+          <input class="form-input" id="f-contacto" type="text" placeholder="612 345 678 o nombre@correo.com">
+        </div>
+        <div class="form-row">
+          <label class="form-label" for="f-nota">Algo más que quieras añadir (opcional)</label>
+          <textarea class="form-input" id="f-nota" placeholder="Cuéntanos lo que quieras..."></textarea>
+        </div>
+        <button class="form-btn" onclick="submitForm()">Apuntarme →</button>
+      </div>
+      <div class="form-success" id="form-success">
+        <div class="fs-icon">☕</div>
+        <div class="fs-title">¡Gracias, te esperamos!</div>
+        <div class="fs-sub">Alguien del equipo se pondrá en contacto contigo pronto.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 04: ESPECIAL DEL MES ══ -->
+<section id="especial">
+  <div class="container">
+    <div class="sec-eyebrow reveal">04 — Especial del mes</div>
+
+    <div class="esp-hero reveal">
+      <span class="esp-flag">🇲🇩</span>
+      <div class="esp-country">Moldova</div>
+      <div class="esp-sub">Mayo 2025 · Especial gastronómico y misionero</div>
+    </div>
+
+    <div class="esp-grid reveal">
+      <div class="eg-card">
+        <div class="eg-label">Capital</div>
+        <div class="eg-val">Chisinau</div>
+        <div class="eg-sub">Europa del Este</div>
+      </div>
+      <div class="eg-card">
+        <div class="eg-label">Plato estrella</div>
+        <div class="eg-val">Mămăligă</div>
+        <div class="eg-sub">Polenta con queso fresco</div>
+      </div>
+      <div class="eg-card">
+        <div class="eg-label">Dulce típico</div>
+        <div class="eg-val">Cozonac</div>
+        <div class="eg-sub">Brioche con nueces y cacao</div>
+      </div>
+      <div class="eg-card">
+        <div class="eg-label">Misión activa</div>
+        <div class="eg-val">Familia Rusu</div>
+        <div class="eg-sub">Apoyada este mes</div>
+      </div>
+    </div>
+
+    <div class="esp-story reveal">
+      <div class="ess-label">¿Por qué Moldova este mes?</div>
+      <div class="ess-text">"Moldova es uno de los países más pobres de Europa, pero tiene una comunidad de fe increíblemente viva. Cada domingo que servimos aquí en Gijón, les ayudamos a seguir adelante allí."</div>
+    </div>
+
+    <div class="past-row reveal">
+      <div class="past-label">Meses anteriores</div>
+      <div class="past-pills">
+        <span class="past-pill">🇨🇴 Colombia</span>
+        <span class="past-pill">🇵🇪 Perú</span>
+        <span class="past-pill">🇧🇷 Brasil</span>
+        <span class="past-pill">🇳🇬 Nigeria</span>
+        <span class="past-pill">🇷🇴 Rumanía</span>
+        <span class="past-pill">🇺🇦 Ucrania</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-wordmark">Café<em>tería</em></div>
+    <div class="footer-sub">Agua Viva · Life for you</div>
+    <div class="footer-logos">
+      <span class="footer-logo-tag">Iglesia Agua Viva</span>
+      <span class="footer-logo-tag">Hogar Familia</span>
+    </div>
+    <div class="footer-note">Hecho con propósito · Gijón, Asturias</div>
+  </div>
+</footer>
+
+<!-- FAB -->
+<a class="fab" href="#" id="fab" aria-label="Volver arriba">↑</a>
+
+<script>
+  // Ticker
+  const items = [
+    '100% ganancias donadas', 'Renovamos carta cada semana',
+    'Moldova — misión de mayo', 'Tu café cambia vidas',
+    'Sé parte del equipo', 'Especial Moldova este mes',
+    'Sin ánimo de lucro', 'Hecho con propósito'
+  ];
+  const t = document.getElementById('ticker');
+  const full = [...items, ...items, ...items, ...items];
+  t.innerHTML = full.map(i => `<span>· ${i}</span>`).join('');
+
+  // Tabs
+  function switchTab(id, el) {
+    document.querySelectorAll('.menu-list').forEach(l => l.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    el.classList.add('active');
+  }
+
+  // Form
+  function submitForm() {
+    const nombre = document.getElementById('f-nombre').value.trim();
+    const como = document.getElementById('f-como').value;
+    const contacto = document.getElementById('f-contacto').value.trim();
+    if (!nombre || !como || !contacto) {
+      alert('Por favor rellena nombre, cómo participas y contacto.');
+      return;
+    }
+    document.getElementById('form-fields').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Count-up animation
+  function animateCount(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    let v = 0;
+    const step = Math.ceil(target / 40);
+    const timer = setInterval(() => {
+      v = Math.min(v + step, target);
+      el.textContent = v + suffix;
+      if (v >= target) clearInterval(timer);
+    }, 30);
+  }
+  const statObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCount(e.target);
+        statObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => statObs.observe(el));
+
+  // Progress bar animation
+  const barEl = document.getElementById('ib-bar');
+  const pctEl = document.getElementById('ib-pct');
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        let p = 0;
+        const t = setInterval(() => {
+          p = Math.min(p + 1, 78);
+          barEl.style.width = p + '%';
+          pctEl.textContent = p + '% alcanzado';
+          if (p >= 78) clearInterval(t);
+        }, 16);
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  barObs.observe(barEl);
+
+  // FAB visibility
+  const fab = document.getElementById('fab');
+  window.addEventListener('scroll', () => {
+    fab.classList.toggle('visible', window.scrollY > 400);
+  });
+</script>
+</body>
+</html>
